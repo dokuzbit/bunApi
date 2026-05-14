@@ -14,15 +14,15 @@
     "@types/bun": "latest"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@types/sql.js": "^1.4.9",
-    "better-sqlite3": "^12.6.2",
-    "mariadb": "^3.4.5",
+    "@types/sql.js": "^1.4.11",
+    "better-sqlite3": "^12.10.0",
+    "mariadb": "^3.5.2",
     "memcached": "^2.2.2",
-    "mysql2": "^3.16.1",
-    "redis": "^5.8.3",
-    "sql.js": "^1.13.0"
+    "mysql2": "^3.22.3",
+    "redis": "^5.12.1",
+    "sql.js": "^1.14.1"
   }
 }

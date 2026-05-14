@@ -31,17 +31,18 @@ bun run bench:compare  # Bun SQLite (File) vs Bun Redis vs redis
 2. **MariaDB**: Bun SQL API vs `mariadb` vs `mysql2` packages
 3. **Redis**: Bun Redis API vs `redis` vs `memcached` packages
 
-# 📊 Benchmark Results @ Mac Mini M4 (Jan 17, 2026)
+# 📊 Benchmark Results @ MacBook Air M5 (May 14, 2026)
 
-> **Test Environment:** Mac Mini M4
-> **Test Date:** January 17, 2026
-> **Runtime:** Bun v1.2.23 (Darwin arm64)
+> **Test Environment:** MacBook Air M5
+> **Test Date:** May 14, 2026
+> **Runtime:** Bun v1.3.14 Rust rewrite (Darwin arm64)
+> **Result Window:** Files generated at or after `2026-05-14T14:04:00Z`
 
 ---
 
 ## 🎯 Overview
 
-This benchmark study compares the performance of Bun runtime with SQLite, Redis, and MariaDB databases. Tests are designed to simulate real-world scenarios with 100,000 iterations for SQLite and 10,000 for others.
+This benchmark study compares Bun's native database APIs with common client packages. Results below use the latest post-14:04Z runs. SQLite and MariaDB are averaged from two runs; Redis uses the rerun after fixing the awaited `redis` GET call.
 
 ---
 
@@ -53,12 +54,12 @@ Bun's native SQLite implementation demonstrates superior performance against the
 
 | Operation | Bun SQLite | sql.js | Performance Gain |
 |-----------|------------|--------|------------------|
-| **INSERT** | 57,624 ops/sec | 41,283 ops/sec | 🚀 **1.4x faster** |
-| **SELECT** | 57,758 ops/sec | 35,169 ops/sec | ⚡ **1.6x faster** |
-| **UPDATE** | 96,301 ops/sec | 46,659 ops/sec | 🔥 **2.1x faster** |
-| **DELETE** | 38,437 ops/sec | 21,511 ops/sec | 💨 **1.8x faster** |
+| **INSERT** | 68,265 ops/sec | 48,177 ops/sec | 🚀 **1.42x faster** |
+| **SELECT** | 61,210 ops/sec | 43,646 ops/sec | ⚡ **1.40x faster** |
+| **UPDATE** | 108,588 ops/sec | 57,237 ops/sec | 🔥 **1.90x faster** |
+| **DELETE** | 43,531 ops/sec | 25,879 ops/sec | 💨 **1.68x faster** |
 
-**Summary:** Bun SQLite consistently outperforms `sql.js` across all operations, achieving more than double the speed in UPDATE operations.
+**Summary:** Bun SQLite remains faster than `sql.js` across all operations, with the largest advantage in UPDATE throughput.
 
 ---
 
@@ -68,12 +69,12 @@ Bun's native Redis client is compared against the popular `redis` package and `m
 
 | Operation | Bun Redis | redis | memcached | Performance Gain |
 |-----------|-----------|-------|-----------|------------------|
-| **Cache SET** | 53,859 ops/sec | 53,168 ops/sec | 47,615 ops/sec | ⚡ **1.1x faster** |
-| **Cache GET** | 59,558 ops/sec | 52,693 ops/sec | 47,780 ops/sec | 🔹 **1.2x faster** |
-| **Cache DEL** | 27,728 ops/sec | 24,591 ops/sec | 24,851 ops/sec | 🔹 **1.1x faster** |
-| **PUBLISH** | 53,711 ops/sec | 52,961 ops/sec | N/A | 🔹 **1.0x faster** |
+| **Cache SET** | 51,207 ops/sec | 46,339 ops/sec | 47,116 ops/sec | ⚡ **1.09x faster** |
+| **Cache GET** | 60,996 ops/sec | 48,090 ops/sec | 50,220 ops/sec | 🔹 **1.21x faster** |
+| **Cache DEL** | 27,532 ops/sec | 25,525 ops/sec | 26,361 ops/sec | 🔹 **1.04x faster** |
+| **PUBLISH** | 60,328 ops/sec | 49,404 ops/sec | N/A | 🔹 **1.22x faster** |
 
-**Summary:** Bun Redis provides a consistent performance edge over both the standard `redis` client and `memcached`, particularly in GET operations where it leads by 20%.
+**Summary:** Bun Redis leads all measured Redis operations in the corrected run, with the biggest advantage in GET and PUBLISH.
 
 ---
 
@@ -83,27 +84,35 @@ Comparison between Bun's native SQL API, `mariadb` driver, and `mysql2` driver.
 
 | Operation | Bun SQL | mysql2 | mariadb | Performance |
 |-----------|---------|--------|---------|-------------|
-| **INSERT** | 15,451 ops/sec | 15,003 ops/sec | 13,868 ops/sec | ✅ **1.1x faster** |
-| **SELECT** | 14,089 ops/sec | 12,943 ops/sec | 13,417 ops/sec | ⚡ **1.1x faster** |
-| **UPDATE** | 14,851 ops/sec | 14,729 ops/sec | 14,563 ops/sec | ✅ **1.0x faster** |
-| **DELETE** | 33,448 ops/sec | 32,294 ops/sec | 30,617 ops/sec | ⚠️ **1.1x faster** |
+| **INSERT** | 13,545 ops/sec | 11,220 ops/sec | 13,342 ops/sec | ✅ **1.02x faster** |
+| **SELECT** | 15,598 ops/sec | 12,608 ops/sec | 15,106 ops/sec | ⚡ **1.03x faster** |
+| **UPDATE** | 12,710 ops/sec | 11,261 ops/sec | 12,988 ops/sec | `mariadb` +2.2% |
+| **DELETE** | 32,600 ops/sec | 23,254 ops/sec | 32,609 ops/sec | Tie |
 
-**Summary:** Bun SQL performs neck-and-neck with established drivers like `mysql2` and `mariadb`, often taking a slight lead in raw operations per second.
+**Summary:** Bun SQL is effectively neck-and-neck with the `mariadb` driver in these local MariaDB tests, while both are ahead of `mysql2`.
 
 ---
 
-### ⚔️ SQLite vs Redis Comparison
+## 🦀 Bun 1.3.14 Rust Rewrite vs Pre-14:04Z Zig Runs
 
-Direct comparison between Bun's file-based SQLite (WAL mode), Bun's native Redis, and the standard Node Redis client.
+Today's result files before `2026-05-14T14:04:00Z` are treated as the pre-update Zig baseline. The table below compares Bun-native libraries only, using average ops/sec.
 
-| Operation | Bun SQLite (File) | Bun Redis | redis |
-|-----------|-------------------|-----------|-------|
-| **WRITE** | **56,953 ops/sec** | 56,908 ops/sec | 50,627 ops/sec |
-| **READ** | 44,282 ops/sec | **60,273 ops/sec** | 52,777 ops/sec |
+| Area | Operation | Pre-14:04Z | Bun 1.3.14 | Change |
+|------|-----------|------------|------------|--------|
+| SQLite | INSERT | 66,900 | 68,265 | +2.0% |
+| SQLite | SELECT | 67,170 | 61,210 | -8.9% |
+| SQLite | UPDATE | 105,882 | 108,588 | +2.6% |
+| SQLite | DELETE | 43,420 | 43,531 | +0.3% |
+| Redis | SET | 52,976 | 51,207 | -3.3% |
+| Redis | GET | 61,708 | 60,996 | -1.2% |
+| Redis | DEL | 30,166 | 27,532 | -8.7% |
+| Redis | PUBLISH | 61,058 | 60,328 | -1.2% |
+| MariaDB | INSERT | 15,165 | 13,545 | -10.7% |
+| MariaDB | SELECT | 15,265 | 15,598 | +2.2% |
+| MariaDB | UPDATE | 14,229 | 12,710 | -10.7% |
+| MariaDB | DELETE | 32,811 | 32,600 | -0.6% |
 
-**Summary:**
-- **Writes:** Bun SQLite (WAL mode) matches and even slightly exceeds Bun Redis performance for simple key-value writes.
-- **Reads:** Bun Redis maintains a significant lead (36% faster than SQLite) in read operations.
+**Summary:** The Rust rewrite is broadly stable against the pre-update runs. SQLite write/update improved slightly, Redis stayed mostly flat, and MariaDB INSERT/UPDATE regressed in this local sample.
 
 ---
 
@@ -111,7 +120,9 @@ Direct comparison between Bun's file-based SQLite (WAL mode), Bun's native Redis
 
 - **SQLite**: Tested with 100,000 iterations using file-based DB with WAL mode enabled.
 - **MariaDB/Redis**: Tested with 10,000 iterations against local instances.
-- **Hardware**: Mac Mini M4
-- Results reflect average values over multiple runs.
+- **Hardware**: MacBook Air M5.
+- **Post-update data source**: `results/*-2026-05-14T14:04:00Z` and newer.
+- **Pre-update comparison source**: today's result files before `2026-05-14T14:04:00Z`.
+- Results reflect average values over the matching result files.
 
 ---

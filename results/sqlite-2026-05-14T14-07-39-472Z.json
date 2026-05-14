@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-05-14T14:07:39.472Z",
+  "results": [
+    {
+      "operation": "INSERT",
+      "library": "Bun SQLite",
+      "iterations": 100000,
+      "duration": 1491.837417,
+      "opsPerSecond": 67031.43309080845,
+      "avgTimePerOp": 0.01491837417
+    },
+    {
+      "operation": "INSERT",
+      "library": "sql.js",
+      "iterations": 100000,
+      "duration": 1965.5980420000003,
+      "opsPerSecond": 50875.101553443645,
+      "avgTimePerOp": 0.019655980420000004
+    },
+    {
+      "operation": "SELECT",
+      "library": "Bun SQLite",
+      "iterations": 100000,
+      "duration": 1500.3698329999997,
+      "opsPerSecond": 66650.233696081,
+      "avgTimePerOp": 0.015003698329999997
+    },
+    {
+      "operation": "SELECT",
+      "library": "sql.js",
+      "iterations": 100000,
+      "duration": 2263.309916,
+      "opsPerSecond": 44183.07863764955,
+      "avgTimePerOp": 0.022633099160000003
+    },
+    {
+      "operation": "UPDATE",
+      "library": "Bun SQLite",
+      "iterations": 100000,
+      "duration": 917.1789999999992,
+      "opsPerSecond": 109029.97124879669,
+      "avgTimePerOp": 0.009171789999999992
+    },
+    {
+      "operation": "UPDATE",
+      "library": "sql.js",
+      "iterations": 100000,
+      "duration": 1727.7432090000002,
+      "opsPerSecond": 57878.97152718601,
+      "avgTimePerOp": 0.017277432090000003
+    },
+    {
+      "operation": "DELETE",
+      "library": "Bun SQLite",
+      "iterations": 100000,
+      "duration": 2278.2306660000013,
+      "opsPerSecond": 43893.71168266064,
+      "avgTimePerOp": 0.02278230666000001
+    },
+    {
+      "operation": "DELETE",
+      "library": "sql.js",
+      "iterations": 100000,
+      "duration": 3836.470292,
+      "opsPerSecond": 26065.626054377382,
+      "avgTimePerOp": 0.03836470292
+    }
+  ],
+  "summary": {
+    "INSERT": {
+      "fastest": "Bun SQLite",
+      "fastestOps": 67031.43309080845,
+      "slowest": "sql.js",
+      "slowestOps": 50875.101553443645,
+      "speedupMultiplier": 1.3175685363574712
+    },
+    "SELECT": {
+      "fastest": "Bun SQLite",
+      "fastestOps": 66650.233696081,
+      "slowest": "sql.js",
+      "slowestOps": 44183.07863764955,
+      "speedupMultiplier": 1.5085013482805747
+    },
+    "UPDATE": {
+      "fastest": "Bun SQLite",
+      "fastestOps": 109029.97124879669,
+      "slowest": "sql.js",
+      "slowestOps": 57878.97152718601,
+      "speedupMultiplier": 1.8837579240257374
+    },
+    "DELETE": {
+      "fastest": "Bun SQLite",
+      "fastestOps": 43893.71168266064,
+      "slowest": "sql.js",
+      "slowestOps": 26065.626054377382,
+      "speedupMultiplier": 1.6839692087614089
+    }
+  }
+}

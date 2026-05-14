@@ -1,4 +1,4 @@
-import mariadb from "mariadb";
+import * as mariadb from "mariadb";
 import mysql from "mysql2/promise";
 import { SQL } from "bun";
 import {
@@ -10,12 +10,11 @@ import {
 
 const ITERATIONS = 10_000;
 
-// Environment variables
 const MARIADB_CONFIG = {
     host: process.env.MARIADB_HOST || "localhost",
     port: parseInt(process.env.MARIADB_PORT || "3306"),
     user: process.env.MARIADB_USER || "root",
-    password: process.env.MARIADB_PASSWORD || "",
+    password: process.env.MARIADB_PASSWORD || "password",
     database: process.env.MARIADB_DATABASE || "benchmark_db",
 };
 
@@ -26,7 +25,7 @@ async function ensureDatabase() {
         host: MARIADB_CONFIG.host,
         port: MARIADB_CONFIG.port,
         user: MARIADB_CONFIG.user,
-        password: MARIADB_CONFIG.password
+        password: MARIADB_CONFIG.password,
     });
 
     try {

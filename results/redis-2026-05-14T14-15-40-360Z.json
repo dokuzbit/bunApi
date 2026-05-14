@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-05-14T14:15:40.360Z",
+  "results": [
+    {
+      "operation": "Cache SET",
+      "library": "Bun Redis",
+      "iterations": 10000,
+      "duration": 195.28629200000003,
+      "opsPerSecond": 51206.871191962615,
+      "avgTimePerOp": 0.019528629200000005
+    },
+    {
+      "operation": "Cache SET",
+      "library": "redis",
+      "iterations": 10000,
+      "duration": 215.80100000000004,
+      "opsPerSecond": 46338.98823453088,
+      "avgTimePerOp": 0.021580100000000005
+    },
+    {
+      "operation": "Cache SET",
+      "library": "memcached",
+      "iterations": 10000,
+      "duration": 212.24366700000007,
+      "opsPerSecond": 47115.657872609205,
+      "avgTimePerOp": 0.021224366700000007
+    },
+    {
+      "operation": "Cache GET",
+      "library": "Bun Redis",
+      "iterations": 10000,
+      "duration": 163.94387499999993,
+      "opsPerSecond": 60996.48431513531,
+      "avgTimePerOp": 0.016394387499999993
+    },
+    {
+      "operation": "Cache GET",
+      "library": "redis",
+      "iterations": 10000,
+      "duration": 207.941375,
+      "opsPerSecond": 48090.47742422594,
+      "avgTimePerOp": 0.0207941375
+    },
+    {
+      "operation": "Cache GET",
+      "library": "memcached",
+      "iterations": 10000,
+      "duration": 199.1220840000001,
+      "opsPerSecond": 50220.44666828615,
+      "avgTimePerOp": 0.01991220840000001
+    },
+    {
+      "operation": "Cache DEL",
+      "library": "Bun Redis",
+      "iterations": 10000,
+      "duration": 363.2128329999998,
+      "opsPerSecond": 27532.066852935244,
+      "avgTimePerOp": 0.03632128329999998
+    },
+    {
+      "operation": "Cache DEL",
+      "library": "redis",
+      "iterations": 10000,
+      "duration": 391.77808400000004,
+      "opsPerSecond": 25524.65390075265,
+      "avgTimePerOp": 0.03917780840000001
+    },
+    {
+      "operation": "Cache DEL",
+      "library": "memcached",
+      "iterations": 10000,
+      "duration": 379.3480840000002,
+      "opsPerSecond": 26361.013596156703,
+      "avgTimePerOp": 0.03793480840000002
+    },
+    {
+      "operation": "Pub/Sub PUBLISH",
+      "library": "Bun Redis",
+      "iterations": 10000,
+      "duration": 165.75949999999966,
+      "opsPerSecond": 60328.36730323161,
+      "avgTimePerOp": 0.016575949999999968
+    },
+    {
+      "operation": "Pub/Sub PUBLISH",
+      "library": "redis",
+      "iterations": 10000,
+      "duration": 202.41187499999978,
+      "opsPerSecond": 49404.21603228571,
+      "avgTimePerOp": 0.02024118749999998
+    }
+  ],
+  "summary": {
+    "Cache SET": {
+      "fastest": "Bun Redis",
+      "fastestOps": 51206.871191962615,
+      "slowest": "redis",
+      "slowestOps": 46338.98823453088,
+      "speedupMultiplier": 1.086833411737881
+    },
+    "Cache GET": {
+      "fastest": "Bun Redis",
+      "fastestOps": 60996.48431513531,
+      "slowest": "redis",
+      "slowestOps": 48090.47742422594,
+      "speedupMultiplier": 1.2145747073503061
+    },
+    "Cache DEL": {
+      "fastest": "Bun Redis",
+      "fastestOps": 27532.066852935244,
+      "slowest": "redis",
+      "slowestOps": 25524.65390075265,
+      "speedupMultiplier": 1.04442368092209
+    },
+    "Pub/Sub PUBLISH": {
+      "fastest": "Bun Redis",
+      "fastestOps": 60328.36730323161,
+      "slowest": "redis",
+      "slowestOps": 49404.21603228571,
+      "speedupMultiplier": 1.221117794153579
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "timestamp": "2026-05-14T13:47:34.263Z",
+  "results": [
+    {
+      "operation": "INSERT",
+      "library": "Bun SQL",
+      "iterations": 10000,
+      "duration": 638.5292919999999,
+      "opsPerSecond": 15660.988658293223,
+      "avgTimePerOp": 0.06385292919999999
+    },
+    {
+      "operation": "INSERT",
+      "library": "mariadb",
+      "iterations": 10000,
+      "duration": 706.5361250000001,
+      "opsPerSecond": 14153.557965631268,
+      "avgTimePerOp": 0.0706536125
+    },
+    {
+      "operation": "INSERT",
+      "library": "mysql2",
+      "iterations": 10000,
+      "duration": 787.2349169999998,
+      "opsPerSecond": 12702.688592762208,
+      "avgTimePerOp": 0.07872349169999998
+    },
+    {
+      "operation": "SELECT",
+      "library": "Bun SQL",
+      "iterations": 10000,
+      "duration": 645.5925420000003,
+      "opsPerSecond": 15489.646099412337,
+      "avgTimePerOp": 0.06455925420000003
+    },
+    {
+      "operation": "SELECT",
+      "library": "mariadb",
+      "iterations": 10000,
+      "duration": 649.900584,
+      "opsPerSecond": 15386.96878598281,
+      "avgTimePerOp": 0.0649900584
+    },
+    {
+      "operation": "SELECT",
+      "library": "mysql2",
+      "iterations": 10000,
+      "duration": 798.4472089999999,
+      "opsPerSecond": 12524.30954392628,
+      "avgTimePerOp": 0.0798447209
+    },
+    {
+      "operation": "UPDATE",
+      "library": "Bun SQL",
+      "iterations": 10000,
+      "duration": 716.1031670000002,
+      "opsPerSecond": 13964.468334769977,
+      "avgTimePerOp": 0.07161031670000002
+    },
+    {
+      "operation": "UPDATE",
+      "library": "mariadb",
+      "iterations": 10000,
+      "duration": 727.642417,
+      "opsPerSecond": 13743.01410468763,
+      "avgTimePerOp": 0.0727642417
+    },
+    {
+      "operation": "UPDATE",
+      "library": "mysql2",
+      "iterations": 10000,
+      "duration": 874.7670000000007,
+      "opsPerSecond": 11431.615504471467,
+      "avgTimePerOp": 0.08747670000000007
+    },
+    {
+      "operation": "DELETE",
+      "library": "Bun SQL",
+      "iterations": 10000,
+      "duration": 311.19124999999985,
+      "opsPerSecond": 32134.579619446256,
+      "avgTimePerOp": 0.031119124999999987
+    },
+    {
+      "operation": "DELETE",
+      "library": "mariadb",
+      "iterations": 10000,
+      "duration": 302.6727920000003,
+      "opsPerSecond": 33038.97893802093,
+      "avgTimePerOp": 0.03026727920000003
+    },
+    {
+      "operation": "DELETE",
+      "library": "mysql2",
+      "iterations": 10000,
+      "duration": 426.87004200000047,
+      "opsPerSecond": 23426.333581872652,
+      "avgTimePerOp": 0.042687004200000045
+    }
+  ],
+  "summary": {
+    "INSERT": {
+      "fastest": "Bun SQL",
+      "fastestOps": 15660.988658293223,
+      "slowest": "mysql2",
+      "slowestOps": 12702.688592762208,
+      "speedupMultiplier": 1.1065054240299443
+    },
+    "SELECT": {
+      "fastest": "Bun SQL",
+      "fastestOps": 15489.646099412337,
+      "slowest": "mysql2",
+      "slowestOps": 12524.30954392628,
+      "speedupMultiplier": 1.00667300459614
+    },
+    "UPDATE": {
+      "fastest": "Bun SQL",
+      "fastestOps": 13964.468334769977,
+      "slowest": "mysql2",
+      "slowestOps": 11431.615504471467,
+      "speedupMultiplier": 1.0161139491231992
+    },
+    "DELETE": {
+      "fastest": "mariadb",
+      "fastestOps": 33038.97893802093,
+      "slowest": "mysql2",
+      "slowestOps": 23426.333581872652,
+      "speedupMultiplier": 1.0281441154446402
+    }
+  }
+}

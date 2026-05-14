@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-01-24T17:27:27.621Z",
+  "results": [
+    {
+      "operation": "WRITE",
+      "library": "Bun SQLite",
+      "iterations": 100000,
+      "duration": 1808.1678749999999,
+      "opsPerSecond": 55304.599413923344,
+      "avgTimePerOp": 0.01808167875
+    },
+    {
+      "operation": "WRITE",
+      "library": "Bun Redis",
+      "iterations": 100000,
+      "duration": 2317.294666,
+      "opsPerSecond": 43153.7695517226,
+      "avgTimePerOp": 0.02317294666
+    },
+    {
+      "operation": "WRITE",
+      "library": "redis",
+      "iterations": 100000,
+      "duration": 2261.623208,
+      "opsPerSecond": 44216.03017084002,
+      "avgTimePerOp": 0.02261623208
+    },
+    {
+      "operation": "READ",
+      "library": "Bun SQLite",
+      "iterations": 100000,
+      "duration": 2389.893833,
+      "opsPerSecond": 41842.862900094355,
+      "avgTimePerOp": 0.02389893833
+    },
+    {
+      "operation": "READ",
+      "library": "Bun Redis",
+      "iterations": 100000,
+      "duration": 2013.1820000000007,
+      "opsPerSecond": 49672.60784171524,
+      "avgTimePerOp": 0.02013182000000001
+    },
+    {
+      "operation": "READ",
+      "library": "redis",
+      "iterations": 100000,
+      "duration": 2576.421709,
+      "opsPerSecond": 38813.52173469052,
+      "avgTimePerOp": 0.025764217090000003
+    }
+  ],
+  "summary": {
+    "WRITE": {
+      "fastest": "Bun SQLite",
+      "fastestOps": 55304.599413923344,
+      "slowest": "Bun Redis",
+      "slowestOps": 43153.7695517226,
+      "speedupMultiplier": 1.2507816554367224
+    },
+    "READ": {
+      "fastest": "Bun Redis",
+      "fastestOps": 49672.60784171524,
+      "slowest": "redis",
+      "slowestOps": 38813.52173469052,
+      "speedupMultiplier": 1.187122591499427
+    }
+  }
+}
