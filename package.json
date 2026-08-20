@@ -8,7 +8,9 @@
     "bench:sqlite": "bun run benchmarks/sqlite.ts",
     "bench:mariadb": "bun run benchmarks/mariadb.ts",
     "bench:redis": "bun run benchmarks/redis.ts",
-    "bench:compare": "bun run benchmarks/sqlite_vs_redis.ts"
+    "bench:compare": "bun run benchmarks/sqlite_vs_redis.ts",
+    "bench:mariadb:profile": "bun run benchmarks/profile_mariadb.ts",
+    "bench:json": "bun run benchmarks/json.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"
@@ -18,11 +20,11 @@
   },
   "dependencies": {
     "@types/sql.js": "^1.4.11",
-    "better-sqlite3": "^12.10.0",
-    "mariadb": "^3.5.2",
+    "better-sqlite3": "^12.11.1",
+    "mariadb": "^3.5.3",
     "memcached": "^2.2.2",
-    "mysql2": "^3.22.3",
+    "mysql2": "^3.23.4",
     "redis": "^5.12.1",
-    "sql.js": "^1.14.1"
+    "sql.js": "^1.14.2"
   }
 }
