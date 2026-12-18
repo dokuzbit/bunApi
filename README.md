@@ -31,6 +31,59 @@ bun run bench:compare  # Bun SQLite (File) vs Bun Redis vs redis
 2. **MariaDB**: Bun SQL API vs `mariadb` vs `mysql2` packages
 3. **Redis**: Bun Redis API vs `redis` vs `memcached` packages
 
+# 📊 Benchmark Results @ MacBook Air M5 (Dec 19, 2026)
+
+> **Test Environment:** MacBook Air M5 (Apple M5, Mac17,4), macOS 26.7.2 arm64
+> **Test Date:** Dec 19, 2026 local (result files timestamped `2026-12-18T23:14:49Z` onward, UTC)
+> **Runtime:** Bun 1.5.0 (Darwin arm64)
+> **Method:** Three consecutive `bun run bench:all` runs (~26 s each); tables show the average ops/sec of the three runs. MariaDB numbers are the per-run median of 7 rounds × 2,000 ops, averaged over the three runs; SQLite (100,000 iterations/run) and Redis (10,000 iterations/run) are single passes per run. Memcached was started via `brew services` for these runs (it was stopped beforehand).
+> **Result files:** `results/sqlite-2026-12-18T23-14-49-168Z.json`, `results/sqlite-2026-12-18T23-15-33-488Z.json`, `results/sqlite-2026-12-18T23-21-54-592Z.json`, `results/mariadb-2026-12-18T23-15-00-767Z.json`, `results/mariadb-2026-12-18T23-15-44-617Z.json`, `results/mariadb-2026-12-18T23-22-05-684Z.json`, `results/redis-2026-12-18T23-15-03-364Z.json`, `results/redis-2026-12-18T23-15-47-192Z.json`, `results/redis-2026-12-18T23-22-08-239Z.json`
+
+---
+
+## 🎯 Overview (Dec 2026 run)
+
+Bun's native APIs were measured against the client libraries below.
+
+- **SQLite is mixed this run:** Bun SQLite dominates SELECT, but the in-memory `sql.js` database is ahead on INSERT and DELETE, and UPDATE is near-level (`sql.js` +4%). (Bun uses a file-based WAL database; `sql.js` runs in memory — see the May notes and `benchmarks/sqlite.ts`.)
+- **MariaDB is a Bun SQL vs `mariadb` tie:** every Bun-vs-`mariadb` gap is ≤ 1.1% (within measurement noise in the per-run stability reports), and both are clearly ahead of `mysql2`.
+- **Redis:** Bun Redis leads all four operations, by 1.06x–1.19x over the `redis` package.
+
+### 🗄️ SQLite Performance (Dec 2026)
+
+| Operation | Bun SQLite | sql.js | Result |
+|-----------|------------|--------|--------|
+| **INSERT** | 65,944 ops/sec | 87,176 ops/sec | `sql.js` **1.32x faster** |
+| **SELECT** | 119,268 ops/sec | 51,748 ops/sec | 🚀 **Bun 2.30x faster** |
+| **UPDATE** | 102,535 ops/sec | 106,684 ops/sec | Near-tie (`sql.js` +4.0%) |
+| **DELETE** | 41,206 ops/sec | 46,543 ops/sec | `sql.js` **1.13x faster** |
+
+**Summary:** Unlike the May run below, where Bun SQLite won every operation, this run splits: a large Bun win on SELECT, `sql.js` ahead on INSERT/DELETE, and UPDATE near-level. Per-run values were tight (e.g. `sql.js` INSERT 86.6k/87.5k/87.4k across the three runs), so the split is not a single-run spike.
+
+### 🐬 MariaDB Performance (Dec 2026)
+
+| Operation | Bun SQL | mariadb | mysql2 | Result |
+|-----------|---------|---------|--------|--------|
+| **INSERT** | 34,169 ops/sec | 34,557 ops/sec | 25,560 ops/sec | Tie (`mariadb` +1.1%, noise range) |
+| **SELECT** | 16,616 ops/sec | 16,630 ops/sec | 14,246 ops/sec | Tie Bun vs `mariadb` |
+| **UPDATE** | 43,968 ops/sec | 44,396 ops/sec | 32,239 ops/sec | Tie (`mariadb` +1.0%, noise range) |
+| **DELETE** | 35,111 ops/sec | 34,797 ops/sec | 27,321 ops/sec | Tie (Bun +0.9%, noise range) |
+
+**Summary:** Bun SQL and the `mariadb` driver are effectively tied on all four operations; both beat `mysql2` by 1.17x–1.36x.
+
+### 💾 Redis Performance (Dec 2026)
+
+| Operation | Bun Redis | redis | memcached | Result |
+|-----------|-----------|-------|-----------|--------|
+| **Cache SET** | 59,368 ops/sec | 53,099 ops/sec | 49,460 ops/sec | ⚡ **Bun 1.12x** vs `redis`, 1.20x vs memcached |
+| **Cache GET** | 67,331 ops/sec | 56,749 ops/sec | 50,854 ops/sec | 🚀 **Bun 1.19x** vs `redis`, 1.32x vs memcached |
+| **Cache DEL** | 31,279 ops/sec | 28,088 ops/sec | 27,146 ops/sec | ⚡ **Bun 1.11x** vs `redis`, 1.15x vs memcached |
+| **PUBLISH** | 60,721 ops/sec | 57,433 ops/sec | N/A | 🔹 **Bun 1.06x** vs `redis` |
+
+**Summary:** Bun Redis leads every measured operation again, with the largest margins on GET.
+
+---
+
 # 📊 Benchmark Results @ MacBook Air M5 (May 14, 2026)
 
 > **Test Environment:** MacBook Air M5
